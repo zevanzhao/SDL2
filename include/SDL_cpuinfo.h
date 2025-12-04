@@ -173,6 +173,11 @@ extern DECLSPEC SDL_bool SDLCALL SDL_HasAVX512F(void);
 extern DECLSPEC SDL_bool SDLCALL SDL_HasNEON(void);
 
 /**
+ *  This function returns true if the CPU has MSA (MIPS SIMD) features.
+ */
+extern DECLSPEC SDL_bool SDLCALL SDL_HasMSA(void);
+
+/**
  *  This function returns the amount of RAM configured in the system, in MB.
  */
 extern DECLSPEC int SDLCALL SDL_GetSystemRAM(void);

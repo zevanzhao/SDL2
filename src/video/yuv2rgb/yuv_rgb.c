@@ -1,5 +1,7 @@
+// Copyright 2021 ZHAO Ya-Fan <yafanzhao@163.com>
 // Copyright 2016 Adrien Descamps
 // Distributed under BSD 3-Clause License
+
 #include "../../SDL_internal.h"
 
 #include "yuv_rgb.h"
@@ -685,3 +687,311 @@ void rgb24_yuv420_sseu(uint32_t width, uint32_t height,
 
 #endif //__SSE2__
 
+//add a define for DEBUG purpose
+#define __MSA__
+
+#ifdef __MSA__
+
+#define MSA_FUNCTION_NAME	yuv420_rgb565_msa
+#define STD_FUNCTION_NAME	yuv420_rgb565_std
+#define YUV_FORMAT			YUV_FORMAT_420
+#define RGB_FORMAT			RGB_FORMAT_RGB565
+#include "yuv_rgb_msa_func.h"
+
+#define MSA_FUNCTION_NAME	yuv420_rgb24_msa
+#define STD_FUNCTION_NAME	yuv420_rgb24_std
+#define YUV_FORMAT			YUV_FORMAT_420
+#define RGB_FORMAT			RGB_FORMAT_RGB24
+#include "yuv_rgb_msa_func.h"
+
+#define MSA_FUNCTION_NAME	yuv420_rgba_msa
+#define STD_FUNCTION_NAME	yuv420_rgba_std
+#define YUV_FORMAT			YUV_FORMAT_420
+#define RGB_FORMAT			RGB_FORMAT_RGBA
+#include "yuv_rgb_msa_func.h"
+
+#define MSA_FUNCTION_NAME	yuv420_bgra_msa
+#define STD_FUNCTION_NAME	yuv420_bgra_std
+#define YUV_FORMAT			YUV_FORMAT_420
+#define RGB_FORMAT			RGB_FORMAT_BGRA
+#include "yuv_rgb_msa_func.h"
+
+#define MSA_FUNCTION_NAME	yuv420_argb_msa
+#define STD_FUNCTION_NAME	yuv420_argb_std
+#define YUV_FORMAT			YUV_FORMAT_420
+#define RGB_FORMAT			RGB_FORMAT_ARGB
+#include "yuv_rgb_msa_func.h"
+
+#define MSA_FUNCTION_NAME	yuv420_abgr_msa
+#define STD_FUNCTION_NAME	yuv420_abgr_std
+#define YUV_FORMAT			YUV_FORMAT_420
+#define RGB_FORMAT			RGB_FORMAT_ABGR
+#include "yuv_rgb_msa_func.h"
+
+#define MSA_FUNCTION_NAME	yuv422_rgb565_msa
+#define STD_FUNCTION_NAME	yuv422_rgb565_std
+#define YUV_FORMAT			YUV_FORMAT_422
+#define RGB_FORMAT			RGB_FORMAT_RGB565
+#include "yuv_rgb_msa_func.h"
+
+#define MSA_FUNCTION_NAME	yuv422_rgb24_msa
+#define STD_FUNCTION_NAME	yuv422_rgb24_std
+#define YUV_FORMAT			YUV_FORMAT_422
+#define RGB_FORMAT			RGB_FORMAT_RGB24
+#include "yuv_rgb_msa_func.h"
+
+#define MSA_FUNCTION_NAME	yuv422_rgba_msa
+#define STD_FUNCTION_NAME	yuv422_rgba_std
+#define YUV_FORMAT			YUV_FORMAT_422
+#define RGB_FORMAT			RGB_FORMAT_RGBA
+#include "yuv_rgb_msa_func.h"
+
+#define MSA_FUNCTION_NAME	yuv422_bgra_msa
+#define STD_FUNCTION_NAME	yuv422_bgra_std
+#define YUV_FORMAT			YUV_FORMAT_422
+#define RGB_FORMAT			RGB_FORMAT_BGRA
+#include "yuv_rgb_msa_func.h"
+
+#define MSA_FUNCTION_NAME	yuv422_argb_msa
+#define STD_FUNCTION_NAME	yuv422_argb_std
+#define YUV_FORMAT			YUV_FORMAT_422
+#define RGB_FORMAT			RGB_FORMAT_ARGB
+#define MSA_ALIGNED
+#include "yuv_rgb_msa_func.h"
+
+#define MSA_FUNCTION_NAME	yuv422_abgr_msa
+#define STD_FUNCTION_NAME	yuv422_abgr_std
+#define YUV_FORMAT			YUV_FORMAT_422
+#define RGB_FORMAT			RGB_FORMAT_ABGR
+#include "yuv_rgb_msa_func.h"
+
+#define MSA_FUNCTION_NAME	yuvnv12_rgb565_msa
+#define STD_FUNCTION_NAME	yuvnv12_rgb565_std
+#define YUV_FORMAT			YUV_FORMAT_NV12
+#define RGB_FORMAT			RGB_FORMAT_RGB565
+#include "yuv_rgb_msa_func.h"
+
+#define MSA_FUNCTION_NAME	yuvnv12_rgb24_msa
+#define STD_FUNCTION_NAME	yuvnv12_rgb24_std
+#define YUV_FORMAT			YUV_FORMAT_NV12
+#define RGB_FORMAT			RGB_FORMAT_RGB24
+#include "yuv_rgb_msa_func.h"
+
+#define MSA_FUNCTION_NAME	yuvnv12_rgba_msa
+#define STD_FUNCTION_NAME	yuvnv12_rgba_std
+#define YUV_FORMAT			YUV_FORMAT_NV12
+#define RGB_FORMAT			RGB_FORMAT_RGBA
+#include "yuv_rgb_msa_func.h"
+
+#define MSA_FUNCTION_NAME	yuvnv12_bgra_msa
+#define STD_FUNCTION_NAME	yuvnv12_bgra_std
+#define YUV_FORMAT			YUV_FORMAT_NV12
+#define RGB_FORMAT			RGB_FORMAT_BGRA
+#include "yuv_rgb_msa_func.h"
+
+#define MSA_FUNCTION_NAME	yuvnv12_argb_msa
+#define STD_FUNCTION_NAME	yuvnv12_argb_std
+#define YUV_FORMAT			YUV_FORMAT_NV12
+#define RGB_FORMAT			RGB_FORMAT_ARGB
+#include "yuv_rgb_msa_func.h"
+
+#define MSA_FUNCTION_NAME	yuvnv12_abgr_msa
+#define STD_FUNCTION_NAME	yuvnv12_abgr_std
+#define YUV_FORMAT			YUV_FORMAT_NV12
+#define RGB_FORMAT			RGB_FORMAT_ABGR
+#include "yuv_rgb_msa_func.h"
+
+#define UNPACK_RGB24_32(RGB1, RGB2, RGB3, RGB4, RGB5, RGB6, R1, R2, G1, G2, B1, B2) \
+  R1 = __msa_vshf_b(filter_r_1, RGB2, RGB1); \
+  R1 = __msa_vshf_b(filter_r_2, RGB3, R1); \
+  G1 = __msa_vshf_b(filter_g_1, RGB2, RGB1); \
+  G1 = __msa_vshf_b(filter_g_2, RGB3, G1); \
+  B1 = __msa_vshf_b(filter_b_1, RGB2, RGB1); \
+  B1 = __msa_vshf_b(filter_b_2, RGB3, B1); \
+  R2 = __msa_vshf_b(filter_r_1, RGB5, RGB4); \
+  R2 = __msa_vshf_b(filter_r_2, RGB6, R2); \
+  G2 = __msa_vshf_b(filter_g_1, RGB5, RGB4); \
+  G2 = __msa_vshf_b(filter_g_2, RGB6, G2); \
+  B2 = __msa_vshf_b(filter_b_1, RGB5, RGB4); \
+  B2 = __msa_vshf_b(filter_b_2, RGB6, B2); \
+
+#define RGB2YUV_16(R, G, B, Y, U, V) \
+  rg_tmp = __msa_ilvr_b((v16i8) G, (v16i8) R);		   \
+  b_tmp = __msa_ilvr_b(__msa_fill_b(0), (v16i8) B);	   \
+  Y =  (v8i16) __msa_dotp_s_h(rg_tmp,  m00_01);	   \
+  Y =  __msa_dpadd_s_h(Y,  b_tmp,  m02);		   \
+  Y =  __msa_addv_h(Y, __msa_fill_h((param->y_shift)<<PRECISION)); \
+  Y =  __msa_srai_h(Y, PRECISION); \
+  U =  __msa_dotp_s_h(rg_tmp, m10_11); \
+  U =  __msa_dpadd_s_h(U, b_tmp, m12); \
+  U = __msa_addv_h(U, __msa_fill_h(128 <<PRECISION)); \
+  U = __msa_srai_h(U, PRECISION); \
+  V = __msa_dotp_s_h(rg_tmp, m20_21); \
+  V = __msa_dpadd_s_h(V, b_tmp, m22);		      \
+  V = __msa_addv_h(V, __msa_fill_h(128 <<PRECISION)); \
+  V = __msa_srai_h(V, PRECISION); \
+
+#define RGB2YUV_32 \
+        v16i8  r1, r2, b1, b2, g1, g2, y, u1, u2, v1, v2, rg_tmp, b_tmp;	\
+        v8i16  r_16, g_16, b_16;	 \
+        v8i16  y1_16, y2_16, u1_16, u2_16, v1_16, v2_16, u1_tmp, u2_tmp, v1_tmp, v2_tmp; \
+	v16i8 rgb1 = __msa_ld_b((const v16i8*)(rgb_ptr1), 0),	\
+	  rgb2 = __msa_ld_b((const v16i8*)(rgb_ptr1+16), 0),	\
+	  rgb3 = __msa_ld_b((const v16i8*)(rgb_ptr1+32), 0),	\
+	  rgb4 = __msa_ld_b((const v16i8*)(rgb_ptr2), 0),	\
+	  rgb5 = __msa_ld_b((const v16i8*)(rgb_ptr2+16), 0),	\
+	  rgb6 = __msa_ld_b((const v16i8*)(rgb_ptr2+32), 0);	\
+	/* unpack rgb24 data to r, g and b data in separate channels*/ \
+	UNPACK_RGB24_32(rgb1, rgb2, rgb3, rgb4, rgb5, rgb6, r1, r2, g1, g2, b1, b2) \
+	/* process pixels of first line */ \
+	r_16 = (v8i16) __msa_ilvr_b(__msa_fill_b(0), r1);	\
+        g_16 = (v8i16) __msa_ilvr_b(__msa_fill_b(0), g1);		\
+        b_16 = (v8i16) __msa_ilvr_b(__msa_fill_b(0), b1);			\
+	RGB2YUV_16(r_16, g_16, b_16, y1_16, u1_16, v1_16) \
+        r_16 = (v8i16) __msa_ilvl_b(__msa_fill_b(0), r1); \
+        g_16 = (v8i16) __msa_ilvl_b(__msa_fill_b(0), g1); \
+        b_16 = (v8i16) __msa_ilvl_b(__msa_fill_b(0), b1); \
+	RGB2YUV_16(r_16, g_16, b_16, y2_16, u2_16, v2_16) \
+	  y1_16 = (v8i16) __msa_sat_u_h((v8u16) y1_16, 7);	  \
+	y2_16 = (v8i16) __msa_sat_u_h((v8u16) y2_16, 7);   \
+	u1_16 = (v8i16) __msa_sat_u_h((v8u16) u1_16, 7);   \
+	u2_16 = (v8i16) __msa_sat_u_h((v8u16) u2_16, 7);   \
+        v1_16 = (v8i16) __msa_sat_u_h((v8u16) v1_16, 7);   \
+        v2_16 = (v8i16) __msa_sat_u_h((v8u16) v2_16, 7);   \
+	y = __msa_pckev_b((v16i8) y2_16, (v16i8) y1_16);   \
+        u1 = __msa_pckev_b((v16i8) u2_16, (v16i8) u1_16);  \
+        v1 = __msa_pckev_b((v16i8) v2_16, (v16i8) v1_16);  \
+	/* save Y values */ \
+	__msa_st_b(y, (v16i8 *)(y_ptr1), 0);	\
+	/* process pixels of second line */ \
+        r_16 = (v8i16) __msa_ilvr_b(__msa_fill_b(0), r2); \
+        g_16 = (v8i16) __msa_ilvr_b(__msa_fill_b(0), g2); \
+        b_16 = (v8i16) __msa_ilvr_b(__msa_fill_b(0), b2); \
+	RGB2YUV_16(r_16, g_16, b_16, y1_16, u1_16, v1_16) \
+        r_16 = (v8i16) __msa_ilvl_b(__msa_fill_b(0), r2); \
+        g_16 = (v8i16) __msa_ilvl_b(__msa_fill_b(0), g2); \
+        b_16 = (v8i16) __msa_ilvl_b(__msa_fill_b(0), b2); \
+	RGB2YUV_16(r_16, g_16, b_16, y2_16, u2_16, v2_16) \
+	y1_16 = (v8i16) __msa_sat_u_h((v8u16) y1_16, 7);  \
+	y2_16 = (v8i16) __msa_sat_u_h((v8u16) y2_16, 7);   \
+	u1_16 = (v8i16) __msa_sat_u_h((v8u16) u1_16, 7);   \
+	u2_16 = (v8i16) __msa_sat_u_h((v8u16) u2_16, 7);   \
+        v1_16 = (v8i16) __msa_sat_u_h((v8u16) v1_16, 7);   \
+        v2_16 = (v8i16) __msa_sat_u_h((v8u16) v2_16, 7);   \
+	y = __msa_pckev_b((v16i8) y2_16, (v16i8) y1_16);		   \
+        u2 = __msa_pckev_b((v16i8) u2_16, (v16i8) u1_16);  \
+        v2 = __msa_pckev_b((v16i8) v2_16, (v16i8) v1_16);  \
+	/* save Y values */ \
+	__msa_st_b(y, (v16i8 *)(y_ptr2), 0);	 \
+	/* vertical subsampling of u/v values */ \
+        u1_tmp = (v8i16) __msa_aver_u_b((v16u8) u1, (v16u8) u2);	\
+        v1_tmp = (v8i16) __msa_aver_u_b((v16u8) v1, (v16u8) v2);		\
+	/* do the same again with next data */ \
+	rgb1 = __msa_ld_b((const v16i8*)(rgb_ptr1+48), 0); \
+	rgb2 = __msa_ld_b((const v16i8*)(rgb_ptr1+64), 0); \
+	rgb3 = __msa_ld_b((const v16i8*)(rgb_ptr1+80), 0); \
+	rgb4 = __msa_ld_b((const v16i8*)(rgb_ptr2+48), 0); \
+	rgb5 = __msa_ld_b((const v16i8*)(rgb_ptr2+64), 0); \
+	rgb6 = __msa_ld_b((const v16i8*)(rgb_ptr2+80), 0); \
+	/* unpack rgb24 data to r, g and b data in separate channels*/ \
+	UNPACK_RGB24_32(rgb1, rgb2, rgb3, rgb4, rgb5, rgb6, r1, r2, g1, g2, b1, b2) \
+	/* process pixels of first line */ \
+        r_16 = (v8i16) __msa_ilvr_b(__msa_fill_b(0), r1); \
+        g_16 = (v8i16) __msa_ilvr_b(__msa_fill_b(0), g1); \
+        b_16 = (v8i16) __msa_ilvr_b(__msa_fill_b(0), b1); \
+	RGB2YUV_16(r_16, g_16, b_16, y1_16, u1_16, v1_16) \
+        r_16 = (v8i16) __msa_ilvl_b(__msa_fill_b(0), r1); \
+        g_16 = (v8i16) __msa_ilvl_b(__msa_fill_b(0), g1); \
+        b_16 = (v8i16) __msa_ilvl_b(__msa_fill_b(0), b1); \
+	RGB2YUV_16(r_16, g_16, b_16, y2_16, u2_16, v2_16) \
+	y1_16 = (v8i16) __msa_sat_u_h((v8u16) y1_16, 7);   \
+	y2_16 = (v8i16) __msa_sat_u_h((v8u16) y2_16, 7);   \
+	u1_16 = (v8i16) __msa_sat_u_h((v8u16) u1_16, 7);   \
+	u2_16 = (v8i16) __msa_sat_u_h((v8u16) u2_16, 7);   \
+        v1_16 = (v8i16) __msa_sat_u_h((v8u16) v1_16, 7);   \
+        v2_16 = (v8i16) __msa_sat_u_h((v8u16) v2_16, 7);   \
+	y = __msa_pckev_b((v16i8) y2_16, (v16i8) y1_16);   \
+        u1 = __msa_pckev_b((v16i8) u2_16, (v16i8) u1_16);  \
+        v1 = __msa_pckev_b((v16i8) v2_16, (v16i8) v1_16);  \
+	/* save Y values */ \
+        __msa_st_b(y, (v16i8*)(y_ptr1+16), 0);	    \
+	/* process pixels of second line */ \
+        r_16 = (v8i16) __msa_ilvr_b(__msa_fill_b(0), r2); \
+        g_16 = (v8i16) __msa_ilvr_b(__msa_fill_b(0), g2); \
+        b_16 = (v8i16) __msa_ilvr_b(__msa_fill_b(0), b2); \
+	RGB2YUV_16(r_16, g_16, b_16, y1_16, u1_16, v1_16) \
+        r_16 = (v8i16) __msa_ilvl_b(__msa_fill_b(0), r2); \
+        g_16 = (v8i16) __msa_ilvl_b(__msa_fill_b(0), g2); \
+        b_16 = (v8i16) __msa_ilvl_b(__msa_fill_b(0), b2); \
+	RGB2YUV_16(r_16, g_16, b_16, y2_16, u2_16, v2_16) \
+	  y1_16 = (v8i16) __msa_sat_u_h((v8u16) y1_16, 7);	\
+	y2_16 = (v8i16) __msa_sat_u_h((v8u16) y2_16, 7);   \
+	u1_16 = (v8i16) __msa_sat_u_h((v8u16) u1_16, 7);   \
+	u2_16 = (v8i16) __msa_sat_u_h((v8u16) u2_16, 7);   \
+        v1_16 = (v8i16) __msa_sat_u_h((v8u16) v1_16, 7);   \
+        v2_16 = (v8i16) __msa_sat_u_h((v8u16) v2_16, 7);   \
+	y = __msa_pckev_b((v16i8) y2_16, (v16i8) y1_16);  \
+        u2 = __msa_pckev_b((v16i8) u2_16, (v16i8) u1_16);  \
+        v2 = __msa_pckev_b((v16i8) v2_16, (v16i8) v1_16);  \
+	/* save Y values */ \
+        __msa_st_b(y, (v16i8 *)(y_ptr2+16), 0); \
+	/* vertical subsampling of u/v values */ \
+        u2_tmp = (v8i16) __msa_aver_u_b((v16u8) u1, (v16u8) u2);	\
+        v2_tmp = (v8i16) __msa_aver_u_b((v16u8) v1, (v16u8) v2);		\
+	/* horizontal subsampling of u/v values */ \
+        u1 = __msa_pckev_b((v16i8) u2_tmp, (v16i8) u1_tmp); \
+        v1 = __msa_pckev_b((v16i8) v2_tmp, (v16i8) v1_tmp); \
+        u2 = __msa_pckod_b((v16i8) u2_tmp, (v16i8) u1_tmp); \
+        v2 = __msa_pckod_b((v16i8) v2_tmp, (v16i8) v1_tmp); \
+        u1 = (v16i8) __msa_aver_u_b((v16u8) u1, (v16u8) u2);	    \
+        v1 = (v16i8) __msa_aver_u_b((v16u8) v1, (v16u8) v2);		    \
+        __msa_st_b(u1, (v16i8*)(u_ptr), 0);	    \
+        __msa_st_b(v1, (v16i8*)(v_ptr), 0);	    \
+
+void rgb24_yuv420_msa(uint32_t width, uint32_t height, 
+	const uint8_t *RGB, uint32_t RGB_stride, 
+	uint8_t *Y, uint8_t *U, uint8_t *V, uint32_t Y_stride, uint32_t UV_stride, 
+	YCbCrType yuv_type)
+{
+	const RGB2YUVParam *const param = &(RGB2YUV[yuv_type]);
+	
+	uint32_t xpos, ypos;
+	const v16i8 filter_r_1 = {0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, -1, -1, -1, -1, -1};
+	const v16i8 filter_r_2 = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 17, 20, 23, 26, 29};
+	const v16i8 filter_g_1 = {1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, -1, -1, -1, -1, -1};
+	const v16i8 filter_g_2 = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 18, 21, 24, 27, 30};
+	const v16i8 filter_b_1 = {2, 5, 8, 11, 14, 17, 20, 23, 26, 29, -1, -1, -1, -1, -1, -1};
+	const v16i8 filter_b_2 = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 19, 22, 25, 28, 31};
+	const v16i8 m00_01 = (v16i8) __msa_ilvr_b(__msa_fill_b(param->matrix[0][1]), __msa_fill_b(param->matrix[0][0]));
+	const v16i8 m02 = (v16i8) __msa_ilvr_b(__msa_fill_b(0), __msa_fill_b(param->matrix[0][2])); 
+	const v16i8 m10_11 = (v16i8) __msa_ilvr_b(__msa_fill_b(param->matrix[1][1]), __msa_fill_b(param->matrix[1][0]));
+	const v16i8 m12 = (v16i8) __msa_ilvr_b(__msa_fill_b(0), __msa_fill_b(param->matrix[1][2])); 
+	const v16i8 m20_21 = (v16i8) __msa_ilvr_b(__msa_fill_b(param->matrix[2][1]), __msa_fill_b(param->matrix[2][0]));
+	const v16i8 m22 = (v16i8) __msa_ilvr_b(__msa_fill_b(0), __msa_fill_b(param->matrix[2][2])); 
+
+	for(ypos=0; ypos<(height-1); ypos+=2)
+	{
+		const uint8_t *rgb_ptr1=RGB+ypos*RGB_stride,
+			*rgb_ptr2=RGB+(ypos+1)*RGB_stride;
+		
+		uint8_t *y_ptr1=Y+ypos*Y_stride,
+			*y_ptr2=Y+(ypos+1)*Y_stride,
+			*u_ptr=U+(ypos/2)*UV_stride,
+			*v_ptr=V+(ypos/2)*UV_stride;
+		
+		for(xpos=0; xpos<(width-31); xpos+=32)
+		{
+			RGB2YUV_32
+			
+			rgb_ptr1+=96;
+			rgb_ptr2+=96;
+			y_ptr1+=32;
+			y_ptr2+=32;
+			u_ptr+=16; 
+			v_ptr+=16;
+		}
+	}
+
+}
+
+#endif //__MSA__

@@ -18,6 +18,11 @@
      misrepresented as being the original software.
   3. This notice may not be removed or altered from any source distribution.
 */
+//Added for Loongson.
+#include <stdio.h>
+#include <sys/auxv.h>
+#include <asm/hwcap.h>
+
 #ifdef TEST_MAIN
 #include "SDL_config.h"
 #else
@@ -90,6 +95,7 @@
 #define CPU_HAS_AVX2    (1 << 10)
 #define CPU_HAS_NEON    (1 << 11)
 #define CPU_HAS_AVX512F (1 << 12)
+#define CPU_HAS_MSA     (1 << 13)
 
 #if SDL_ALTIVEC_BLITTERS && HAVE_SETJMP && !__MACOSX__ && !__OpenBSD__
 /* This is the brute force way of detecting instruction sets...
@@ -383,6 +389,19 @@ CPU_have3DNow(void)
     return 0;
 }
 
+//Added for Loongson3A 4000
+static int
+CPU_haveMSA(void)
+{
+  long hwcaps = getauxval(AT_HWCAP);
+  if(hwcaps & HWCAP_MIPS_MSA){
+    printf("MSA instructions are available\n");
+    return 1;
+  } else {
+    return 0;
+  }
+}
+
 #define CPU_haveRDTSC() (CPU_CPUIDFeatures[3] & 0x00000010)
 #define CPU_haveMMX() (CPU_CPUIDFeatures[3] & 0x00800000)
 #define CPU_haveSSE() (CPU_CPUIDFeatures[3] & 0x02000000)
@@ -647,6 +666,11 @@ SDL_GetCPUFeatures(void)
             SDL_CPUFeatures |= CPU_HAS_NEON;
             SDL_SIMDAlignment = SDL_max(SDL_SIMDAlignment, 16);
         }
+	//Added for MSA
+	if (CPU_haveMSA()){
+	  SDL_CPUFeatures |= CPU_HAS_MSA;
+	  SDL_SIMDAlignment = SDL_max(SDL_SIMDAlignment, 16);
+	}
     }
     return SDL_CPUFeatures;
 }
@@ -728,6 +752,13 @@ SDL_bool
 SDL_HasNEON(void)
 {
     return CPU_FEATURE_AVAILABLE(CPU_HAS_NEON);
+}
+
+//Added for Loongson
+SDL_bool
+SDL_HasMSA(void)
+{
+    return CPU_FEATURE_AVAILABLE(CPU_HAS_MSA);
 }
 
 static int SDL_SystemRAM = 0;
@@ -846,6 +877,7 @@ main()
     printf("AVX2: %d\n", SDL_HasAVX2());
     printf("AVX-512F: %d\n", SDL_HasAVX512F());
     printf("NEON: %d\n", SDL_HasNEON());
+    printf("MSA: %d\n", SDL_HasMSA());
     printf("RAM: %d MB\n", SDL_GetSystemRAM());
     return 0;
 }

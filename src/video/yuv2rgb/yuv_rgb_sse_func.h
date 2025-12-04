@@ -101,7 +101,7 @@ PACK_RGB24_32_STEP1(R1, R2, G1, G2, B1, B2, RGB1, RGB2, RGB3, RGB4, RGB5, RGB6) 
 #define PACK_RGBA_32(R1, R2, G1, G2, B1, B2, A1, A2, RGB1, RGB2, RGB3, RGB4, RGB5, RGB6, RGB7, RGB8) \
 { \
 	__m128i lo_ab, hi_ab, lo_gr, hi_gr; \
-\
+						\
 	lo_ab = _mm_unpacklo_epi8( A1, B1 ); \
 	hi_ab = _mm_unpackhi_epi8( A1, B1 ); \
 	lo_gr = _mm_unpacklo_epi8( G1, R1 ); \
@@ -110,7 +110,7 @@ PACK_RGB24_32_STEP1(R1, R2, G1, G2, B1, B2, RGB1, RGB2, RGB3, RGB4, RGB5, RGB6) 
 	RGB2 = _mm_unpackhi_epi16( lo_ab, lo_gr ); \
 	RGB3 = _mm_unpacklo_epi16( hi_ab, hi_gr ); \
 	RGB4 = _mm_unpackhi_epi16( hi_ab, hi_gr ); \
-\
+						   \
 	lo_ab = _mm_unpacklo_epi8( A2, B2 ); \
 	hi_ab = _mm_unpackhi_epi8( A2, B2 ); \
 	lo_gr = _mm_unpacklo_epi8( G2, R2 ); \
@@ -429,7 +429,8 @@ void SSE_FUNCTION_NAME(uint32_t width, uint32_t height,
 			
 			for(xpos=0; xpos<(width-31); xpos+=32)
 			{
-				YUV2RGB_32
+			  printf("xpos == %d\n", xpos);
+			  YUV2RGB_32
 				{
 					PACK_PIXEL
 					SAVE_LINE1
